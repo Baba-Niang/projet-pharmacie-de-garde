@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{2087E17F-7C69-496B-8D5D-ADF040D6D373}" Label="" LastModificationDate="1797168805" Name="directeur_administrateur" Objects="111" Symbols="19" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.6.10.6261"?>
+<?PowerDesigner AppLocale="UTF16" ID="{2087E17F-7C69-496B-8D5D-ADF040D6D373}" Label="" LastModificationDate="1797253580" Name="directeur_administrateur" Objects="109" Symbols="30" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.6.10.6261"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -1501,8 +1501,8 @@ Shadow=0</a:DisplayPreferences>
 <o:UseCaseAssociationSymbol Id="o20">
 <a:CreationDate>1797168322</a:CreationDate>
 <a:ModificationDate>1797168356</a:ModificationDate>
-<a:Rect>((-1201,574), (29175,16825))</a:Rect>
-<a:ListOfPoints>((-801,6675),(-801,16425),(28775,16425),(28775,974))</a:ListOfPoints>
+<a:Rect>((-1201,1274), (31649,16825))</a:Rect>
+<a:ListOfPoints>((-801,6675),(-801,16425),(31249,16425),(31249,1674))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>0</a:ArrowStyle>
 <a:LineColor>16744448</a:LineColor>
@@ -1539,7 +1539,7 @@ LABL 0 Arial,8,N</a:FontList>
 <o:DependencySymbol Id="o24">
 <a:CreationDate>1797168805</a:CreationDate>
 <a:ModificationDate>1797168805</a:ModificationDate>
-<a:Rect>((-9800,-8400), (-3600,-1200))</a:Rect>
+<a:Rect>((-9800,-9022), (-1800,-1200))</a:Rect>
 <a:ListOfPoints>((-9400,-8000),(-4300,-8000),(-4300,-1600))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -1559,7 +1559,7 @@ LABL 0 Arial,8,N</a:FontList>
 <o:DependencySymbol Id="o27">
 <a:CreationDate>1797168781</a:CreationDate>
 <a:ModificationDate>1797168781</a:ModificationDate>
-<a:Rect>((-2400,-9250), (8450,-500))</a:Rect>
+<a:Rect>((-2400,-9250), (10550,-500))</a:Rect>
 <a:ListOfPoints>((8050,-8850),(8050,-1200),(-2000,-1200))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -1579,7 +1579,7 @@ LABL 0 Arial,8,N</a:FontList>
 <o:DependencySymbol Id="o29">
 <a:CreationDate>1797168779</a:CreationDate>
 <a:ModificationDate>1797168779</a:ModificationDate>
-<a:Rect>((-1050,-1000), (15150,9150))</a:Rect>
+<a:Rect>((-1050,-1000), (17250,9150))</a:Rect>
 <a:ListOfPoints>((14750,8750),(14750,-300),(-650,-300))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -1599,7 +1599,7 @@ LABL 0 Arial,8,N</a:FontList>
 <o:DependencySymbol Id="o31">
 <a:CreationDate>1797168766</a:CreationDate>
 <a:ModificationDate>1797168766</a:ModificationDate>
-<a:Rect>((-14050,-1950), (-800,7950))</a:Rect>
+<a:Rect>((-16150,-1950), (-800,7950))</a:Rect>
 <a:ListOfPoints>((-13650,7550),(-13650,-1250),(-1200,-1250))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -1749,6 +1749,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:BrushStyle>6</a:BrushStyle>
 <a:GradientFillMode>65</a:GradientFillMode>
 <a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
 <a:KeepCenter>1</a:KeepCenter>
 <c:Object>
 <o:Actor Ref="o40"/>
@@ -1768,6 +1769,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:BrushStyle>6</a:BrushStyle>
 <a:GradientFillMode>65</a:GradientFillMode>
 <a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
 <a:KeepCenter>1</a:KeepCenter>
 <c:Object>
 <o:Actor Ref="o41"/>
@@ -1783,8 +1785,9 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>Dependance_1</a:Code>
 <a:CreationDate>1797168766</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797168766</a:ModificationDate>
+<a:ModificationDate>1797253369</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
+<a:Stereotype>include</a:Stereotype>
 <c:Object1>
 <o:UseCase Ref="o36"/>
 </c:Object1>
@@ -1798,8 +1801,9 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>Dependance_3</a:Code>
 <a:CreationDate>1797168779</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797168779</a:ModificationDate>
+<a:ModificationDate>1797253356</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
+<a:Stereotype>include</a:Stereotype>
 <c:Object1>
 <o:UseCase Ref="o36"/>
 </c:Object1>
@@ -1813,8 +1817,9 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>Dependance_4</a:Code>
 <a:CreationDate>1797168781</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797168781</a:ModificationDate>
+<a:ModificationDate>1797253384</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
+<a:Stereotype>include</a:Stereotype>
 <c:Object1>
 <o:UseCase Ref="o36"/>
 </c:Object1>
@@ -1828,8 +1833,9 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>Dependance_5</a:Code>
 <a:CreationDate>1797168805</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797168805</a:ModificationDate>
+<a:ModificationDate>1797253377</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
+<a:Stereotype>include</a:Stereotype>
 <c:Object1>
 <o:UseCase Ref="o36"/>
 </c:Object1>
@@ -1850,11 +1856,11 @@ DISPNAME 0 Arial,8,N</a:FontList>
 </o:Actor>
 <o:Actor Id="o41">
 <a:ObjectID>72A00277-6EB7-4C30-B0C4-CA8BB737B24A</a:ObjectID>
-<a:Name>propriaitaire</a:Name>
-<a:Code>propriaitaire</a:Code>
+<a:Name>proprietaire</a:Name>
+<a:Code>proprietaire</a:Code>
 <a:CreationDate>1797167712</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797167746</a:ModificationDate>
+<a:ModificationDate>1797253580</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:Actor>
 </c:Actors>
@@ -1865,7 +1871,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>ajouter_une_pharmacie</a:Code>
 <a:CreationDate>1797164670</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797164715</a:ModificationDate>
+<a:ModificationDate>1797253369</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:UseCase>
 <o:UseCase Id="o34">
@@ -1874,7 +1880,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>publier_la_pharmacie_de_garde</a:Code>
 <a:CreationDate>1797164671</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797164737</a:ModificationDate>
+<a:ModificationDate>1797253377</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:UseCase>
 <o:UseCase Id="o35">
@@ -1883,7 +1889,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>ajouter_un_medicament</a:Code>
 <a:CreationDate>1797164671</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797165080</a:ModificationDate>
+<a:ModificationDate>1797253356</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:UseCase>
 <o:UseCase Id="o36">
@@ -1892,7 +1898,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>authentifier</a:Code>
 <a:CreationDate>1797164672</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797164891</a:ModificationDate>
+<a:ModificationDate>1797253384</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:UseCase>
 <o:UseCase Id="o37">
@@ -1901,7 +1907,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:Code>consulter_le_stock_par_categorie</a:Code>
 <a:CreationDate>1797165083</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797165106</a:ModificationDate>
+<a:ModificationDate>1797253384</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:UseCase>
 <o:UseCase Id="o38">
@@ -1994,11 +2000,11 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <c:ArchitectureAreas>
 <o:Area Id="o39">
 <a:ObjectID>02A633BA-33EC-4226-8277-1458185FA72C</a:ObjectID>
-<a:Name>propriaitaire administrateur</a:Name>
-<a:Code>propriaitaire_administrateur</a:Code>
+<a:Name>proprietaire administrateur</a:Name>
+<a:Code>proprietaire_administrateur</a:Code>
 <a:CreationDate>1797164601</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797168805</a:ModificationDate>
+<a:ModificationDate>1797253569</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 <c:AttachedObjects>
 <o:UseCase Ref="o33"/>
