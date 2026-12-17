@@ -16,8 +16,8 @@ class Garde
     }
 
     // publierGarde() : bool
-    // Faux si dateFin < dateDebut, ou si la période chevauche une garde déjà publiée
-    // pour la même pharmacie. Vrai si la garde est enregistrée.
+    // Faux si dateFin < dateDebut, ou s'il y a déjà une garde sur cette période
+    // (une seule pharmacie de garde par semaine). Vrai si la garde est enregistrée.
     public function publierGarde(): bool
     {
         if ($this->dateFin < $this->dateDebut) {
@@ -27,8 +27,8 @@ class Garde
 
         // Deux périodes se chevauchent si : début1 <= fin2 ET fin1 >= début2
         $requete = $pdo->prepare('SELECT COUNT(*) FROM garde
-                                  WHERE idPharmacie = :id AND dateDebut <= :fin AND dateFin >= :debut');
-        $requete->execute(['id' => $this->idPharmacie, 'fin' => $this->dateFin, 'debut' => $this->dateDebut]);
+                                  WHERE dateDebut <= :fin AND dateFin >= :debut');
+        $requete->execute(['fin' => $this->dateFin, 'debut' => $this->dateDebut]);
         if ((int) $requete->fetchColumn() > 0) {
             return false;
         }
@@ -57,6 +57,15 @@ class Garde
              WHERE idPharmacie = :id AND dateFin >= CURRENT_DATE ORDER BY dateDebut');
         $requete->execute(['id' => $idPharmacie]);
         return $requete->fetchAll();
+    }
+
+    // listerAVenirToutes() : array — gardes en cours et futures de toutes les pharmacies
+    public static function listerAVenirToutes(): array
+    {
+        return Database::getConnexion()->query(
+            'SELECT p.nom, g.dateDebut, g.dateFin
+             FROM garde g JOIN pharmacie p ON p.idPharmacie = g.idPharmacie
+             WHERE g.dateFin >= CURRENT_DATE ORDER BY g.dateDebut')->fetchAll();
     }
 
     public function getDateDebut(): string { return $this->dateDebut; }

@@ -4,9 +4,14 @@ require_once __DIR__ . '/../../classes/Pharmacie.php';
 require_once __DIR__ . '/../../classes/Categorie.php';
 require_once __DIR__ . '/../../classes/Medicament.php';
 require_once __DIR__ . '/../../classes/Stock.php';
-verifierRole(Role::AGENT);
+verifierRole(Role::PROPRIETAIRE);
 
-$idPharmacie = (int) $_SESSION['idPharmacie'];
+// Cas d'utilisation « ajouter un médicament » (propriétaire)
+$idPharmacie = (int) ($_GET['idPharmacie'] ?? 0);
+if (!Pharmacie::appartientA($idPharmacie, (int) $_SESSION['idUtilisateur'])) {
+    header('Location: index.php'); // pas sa pharmacie
+    exit;
+}
 $erreur = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -28,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         (new Stock($idPharmacie, $idMedicament))->mettreEnStock((int) $_POST['quantite']);
 
         $pdo->commit();
-        header('Location: index.php?ok=1');
+        header("Location: stock.php?idPharmacie=$idPharmacie&ok=1");
         exit;
     } catch (PDOException $e) {
         $pdo->rollBack(); // on annule tout
@@ -40,10 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $horsStock  = Medicament::listerHorsStock($idPharmacie);
 $categories = Categorie::listerToutes();
-$titre = 'Espace Agent — ' . Pharmacie::nomDe($idPharmacie);
+$titre = 'Espace Propriétaire';
 require __DIR__ . '/../../includes/entete.php';
 ?>
-<h1 class="h4 mb-3">Ajouter un médicament au stock</h1>
+<h1 class="h4 mb-3">Ajouter un médicament — <?= htmlspecialchars(Pharmacie::nomDe($idPharmacie)) ?></h1>
 <?php if ($erreur): ?><div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div><?php endif; ?>
 
 <div class="row g-3">
@@ -81,5 +86,5 @@ require __DIR__ . '/../../includes/entete.php';
         </form>
     </div>
 </div>
-<a href="index.php" class="btn btn-link mt-3">Retour au stock</a>
+<a href="stock.php?idPharmacie=<?= $idPharmacie ?>" class="btn btn-link mt-3">Retour au stock</a>
 <?php require __DIR__ . '/../../includes/pied.php'; ?>

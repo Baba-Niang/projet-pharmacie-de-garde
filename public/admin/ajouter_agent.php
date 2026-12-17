@@ -2,32 +2,24 @@
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../classes/Pharmacie.php';
 require_once __DIR__ . '/../../classes/Utilisateur.php';
-verifierRole(Role::PROPRIETAIRE);
+verifierRole(Role::ADMINISTRATEUR);
 
-$idProprietaire = (int) $_SESSION['idUtilisateur'];
 $erreur = '';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $idPharmacie = (int) $_POST['idPharmacie'];
-
-    if (!Pharmacie::appartientA($idPharmacie, $idProprietaire)) {
-        $erreur = 'Cette pharmacie ne vous appartient pas.';
-    } else {
-        try {
-            Utilisateur::ajouterUtilisateur(
-                trim($_POST['nom']), trim($_POST['prenom']), trim($_POST['login']),
-                $_POST['motDePasse'], Role::AGENT, $idPharmacie
-            );
-            header('Location: index.php?ok=1');
-            exit;
-        } catch (PDOException $e) {
-            $erreur = ($e->getCode() === '23505') ? 'Ce login existe déjà.' : 'Erreur : ' . $e->getMessage();
-        }
+    try {
+        Utilisateur::ajouterUtilisateur(
+            trim($_POST['nom']), trim($_POST['prenom']), trim($_POST['login']),
+            $_POST['motDePasse'], Role::AGENT, (int) $_POST['idPharmacie']
+        );
+        header('Location: index.php?ok=1');
+        exit;
+    } catch (PDOException $e) {
+        $erreur = ($e->getCode() === '23505') ? 'Ce login existe déjà.' : 'Erreur : ' . $e->getMessage();
     }
 }
 
-$pharmacies = Pharmacie::listerParProprietaire($idProprietaire);
-$titre = 'Espace Propriétaire';
+$pharmacies = Pharmacie::listerAvecProprietaire();
+$titre = 'Espace Administrateur';
 require __DIR__ . '/../../includes/entete.php';
 ?>
 <h1 class="h4 mb-3">Ajouter un agent</h1>
@@ -39,6 +31,7 @@ require __DIR__ . '/../../includes/entete.php';
     <input name="login" class="form-control mb-2" placeholder="Login" required>
     <input name="motDePasse" type="password" class="form-control mb-2" placeholder="Mot de passe" minlength="6" required>
     <select name="idPharmacie" class="form-select mb-3" required>
+        <option value="">-- Pharmacie de l'agent --</option>
         <?php foreach ($pharmacies as $p): ?>
             <option value="<?= $p['idpharmacie'] ?>"><?= htmlspecialchars($p['nom']) ?></option>
         <?php endforeach; ?>
