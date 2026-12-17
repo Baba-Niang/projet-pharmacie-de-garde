@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{F7101B3F-9598-4431-B61C-6B478064A358}" Label="" LastModificationDate="1797243438" Name="publier_pharmacie_de_garde" Objects="149" Symbols="56" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.6.10.6261"?>
+<?PowerDesigner AppLocale="UTF16" ID="{F7101B3F-9598-4431-B61C-6B478064A358}" Label="" LastModificationDate="1797253333" Name="publier_pharmacie_de_garde" Objects="149" Symbols="56" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.6.10.6261"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -2338,11 +2338,11 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <c:Actors>
 <o:Actor Id="o54">
 <a:ObjectID>2B0E2E80-5A3E-4E61-B3F3-C137BDCEF306</a:ObjectID>
-<a:Name>Acteur_1</a:Name>
-<a:Code>Acteur_1</a:Code>
+<a:Name>administrateur</a:Name>
+<a:Code>administrateur</a:Code>
 <a:CreationDate>1797190485</a:CreationDate>
 <a:Creator>7MAKSACOD PC</a:Creator>
-<a:ModificationDate>1797190485</a:ModificationDate>
+<a:ModificationDate>1797253333</a:ModificationDate>
 <a:Modifier>7MAKSACOD PC</a:Modifier>
 </o:Actor>
 </c:Actors>
