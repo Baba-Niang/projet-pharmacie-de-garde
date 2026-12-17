@@ -45,7 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $horsStock  = Medicament::listerHorsStock($idPharmacie);
 $categories = Categorie::listerToutes();
-$titre = 'Espace Propriétaire';
+$titre  = 'Espace Propriétaire';
+$retour = 'stock.php?idPharmacie=' . $idPharmacie;
 require __DIR__ . '/../../includes/entete.php';
 ?>
 <h1 class="h4 mb-3">Ajouter un médicament — <?= htmlspecialchars(Pharmacie::nomDe($idPharmacie)) ?></h1>

@@ -32,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="col-md-5">
             <div class="card shadow-sm">
                 <div class="card-body p-4">
+                    <a href="index.php" class="btn btn-outline-secondary btn-sm mb-3">&larr; Retour à l'accueil</a>
                     <h1 class="h4 text-center text-success mb-4">Connexion</h1>
 
                     <?php if ($erreur): ?>
