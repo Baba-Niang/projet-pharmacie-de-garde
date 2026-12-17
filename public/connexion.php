@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $utilisateur = new Utilisateur();
     if ($utilisateur->sAuthentifier($login, $motDePasse)) {
         // Connexion réussie -> page d'accueil selon le rôle
-        header('Location: ' . $utilisateur->getRole()->pageAccueil());
+        header('Location: ' . Role::pageAccueil($utilisateur->getRole()));
         exit;
     }
     $erreur = 'Login ou mot de passe incorrect.';

@@ -1,20 +1,21 @@
 <?php
-// Enum Role : les 3 rôles possibles d'un utilisateur.
-// La valeur (texte) est exactement celle de la colonne role en base.
+// Classe Role : les 3 rôles possibles d'un utilisateur.
+// Chaque constante a exactement la valeur de la colonne role en base.
+// (Classe de constantes au lieu d'un enum : les enum demandent PHP 8.1.)
 
-enum Role: string
+final class Role
 {
-    case ADMINISTRATEUR = 'administrateur';
-    case PROPRIETAIRE   = 'proprietaire';
-    case AGENT          = 'agent';
+    const ADMINISTRATEUR = 'administrateur';
+    const PROPRIETAIRE   = 'proprietaire';
+    const AGENT          = 'agent';
 
-    // Page d'accueil de chaque rôle après connexion
-    public function pageAccueil(): string
+    // pageAccueil(role : string) : string — page d'accueil du rôle après connexion
+    public static function pageAccueil(string $role): string
     {
-        return match ($this) {
-            Role::ADMINISTRATEUR => 'admin/index.php',
-            Role::PROPRIETAIRE   => 'proprietaire/index.php',
-            Role::AGENT          => 'agent/index.php',
-        };
+        switch ($role) {
+            case self::ADMINISTRATEUR: return 'admin/index.php';
+            case self::PROPRIETAIRE:   return 'proprietaire/index.php';
+            default:                   return 'agent/index.php';
+        }
     }
 }

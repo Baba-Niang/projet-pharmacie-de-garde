@@ -1,21 +1,37 @@
 <?php
 require_once __DIR__ . '/../../includes/auth.php';
-verifierRole(Role::ADMINISTRATEUR); // seul ce rôle peut ouvrir cette page
+require_once __DIR__ . '/../../classes/Pharmacie.php';
+verifierRole(Role::ADMINISTRATEUR);
+
+$pharmacies = Pharmacie::listerAvecProprietaire();
+$titre = 'Espace Administrateur';
+require __DIR__ . '/../../includes/entete.php';
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Espace Administrateur</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<nav class="navbar navbar-dark bg-success px-3">
-    <span class="navbar-brand">Espace Administrateur</span>
-    <a href="../deconnexion.php" class="btn btn-outline-light btn-sm">Se déconnecter</a>
-</nav>
-<div class="container mt-4">
-    <h1 class="h4">Bienvenue <?= htmlspecialchars($_SESSION['nomComplet']) ?></h1>
+<?php if (isset($_GET['ok'])): ?>
+    <div class="alert alert-success">Enregistrement réussi.</div>
+<?php endif; ?>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">Pharmacies</h1>
+    <div>
+        <a href="ajouter_proprietaire.php" class="btn btn-outline-success">+ Propriétaire</a>
+        <a href="ajouter_pharmacie.php" class="btn btn-success">+ Pharmacie</a>
+    </div>
 </div>
-</body>
-</html>
+
+<table class="table table-bordered bg-white">
+    <thead class="table-success">
+        <tr><th>Nom</th><th>Adresse</th><th>Téléphone</th><th>Propriétaire</th></tr>
+    </thead>
+    <tbody>
+    <?php foreach ($pharmacies as $p): ?>
+        <tr>
+            <td><?= htmlspecialchars($p['nom']) ?></td>
+            <td><?= htmlspecialchars($p['adresse']) ?></td>
+            <td><?= htmlspecialchars($p['telephone']) ?></td>
+            <td><?= htmlspecialchars($p['proprietaire']) ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<?php require __DIR__ . '/../../includes/pied.php'; ?>

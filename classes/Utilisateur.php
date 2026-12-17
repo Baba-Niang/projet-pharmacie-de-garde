@@ -9,7 +9,7 @@ class Utilisateur
     private string $nom;
     private string $prenom;
     private string $login;
-    private Role $role;
+    private string $role; // une des constantes de Role
     private ?int $idPharmacie = null; // rempli seulement pour un agent
 
     // sAuthentifier(login : string, motDePasse : string) : bool
@@ -33,14 +33,14 @@ class Utilisateur
         $this->nom           = $ligne['nom'];
         $this->prenom        = $ligne['prenom'];
         $this->login         = $ligne['login'];
-        $this->role          = Role::from($ligne['role']);
+        $this->role          = $ligne['role'];
         $this->idPharmacie   = $ligne['idpharmacie'];
 
         // 4. Ouvrir la session
         session_regenerate_id(true); // nouvel identifiant de session (sécurité)
         $_SESSION['idUtilisateur'] = $this->idUtilisateur;
         $_SESSION['nomComplet']    = $this->prenom . ' ' . $this->nom;
-        $_SESSION['role']          = $this->role->value;
+        $_SESSION['role']          = $this->role;
         $_SESSION['idPharmacie']   = $this->idPharmacie;
         return true;
     }
@@ -52,7 +52,46 @@ class Utilisateur
         session_destroy();
     }
 
-    public function getRole(): Role
+    // ajouterUtilisateur(nom, prenom, login, motDePasse : string, role : string, idPharmacie : ?int) : void
+    // Échec : PDOException (code 23505 si le login existe déjà)
+    public static function ajouterUtilisateur(string $nom, string $prenom, string $login,
+                                              string $motDePasse, string $role, ?int $idPharmacie = null): void
+    {
+        $sql = 'INSERT INTO utilisateur (nom, prenom, login, motDePasse, role, idPharmacie)
+                VALUES (:nom, :prenom, :login, :motDePasse, :role, :idPharmacie)';
+        Database::getConnexion()->prepare($sql)->execute([
+            'nom'         => $nom,
+            'prenom'      => $prenom,
+            'login'       => $login,
+            'motDePasse'  => password_hash($motDePasse, PASSWORD_DEFAULT), // jamais en clair
+            'role'        => $role,
+            'idPharmacie' => $idPharmacie,
+        ]);
+    }
+
+    // listerParRole(role : string) : array — tous les utilisateurs d'un rôle
+    public static function listerParRole(string $role): array
+    {
+        $requete = Database::getConnexion()->prepare(
+            'SELECT idUtilisateur, nom, prenom, login FROM utilisateur WHERE role = :role ORDER BY nom');
+        $requete->execute(['role' => $role]);
+        return $requete->fetchAll();
+    }
+
+    // listerAgentsDuProprietaire(idProprietaire : int) : array — agents de toutes ses pharmacies
+    public static function listerAgentsDuProprietaire(int $idProprietaire): array
+    {
+        $requete = Database::getConnexion()->prepare(
+            'SELECT u.nom, u.prenom, u.login, p.nom AS pharmacie
+             FROM utilisateur u
+             JOIN pharmacie p ON p.idPharmacie = u.idPharmacie
+             WHERE u.role = :role AND p.idUtilisateur = :id
+             ORDER BY p.nom, u.nom');
+        $requete->execute(['role' => Role::AGENT, 'id' => $idProprietaire]);
+        return $requete->fetchAll();
+    }
+
+    public function getRole(): string
     {
         return $this->role;
     }
