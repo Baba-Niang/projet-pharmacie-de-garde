@@ -18,7 +18,8 @@ class Utilisateur
     public function sAuthentifier(string $login, string $motDePasse): bool
     {
         // 1. Chercher l'utilisateur par son login (requête préparée)
-        $sql = 'SELECT * FROM utilisateur WHERE login = :login';
+        // LOWER : « Admin » et « admin » désignent le même compte
+        $sql = 'SELECT * FROM utilisateur WHERE LOWER(login) = LOWER(:login)';
         $requete = Database::getConnexion()->prepare($sql);
         $requete->execute(['login' => $login]);
         $ligne = $requete->fetch();
@@ -53,10 +54,22 @@ class Utilisateur
     }
 
     // ajouterUtilisateur(nom, prenom, login, motDePasse : string, role : string, idPharmacie : ?int) : void
-    // Échec : PDOException (code 23505 si le login existe déjà)
+    // Échec : InvalidArgumentException (champ vide, mot de passe trop court, login déjà pris)
     public static function ajouterUtilisateur(string $nom, string $prenom, string $login,
                                               string $motDePasse, string $role, ?int $idPharmacie = null): void
     {
+        // Vérifications côté serveur (le HTML « required » peut être contourné)
+        $nom = trim($nom); $prenom = trim($prenom); $login = trim($login);
+        if ($nom === '' || $prenom === '' || $login === '') {
+            throw new InvalidArgumentException('Tous les champs sont obligatoires.');
+        }
+        if (strlen($motDePasse) < 6) {
+            throw new InvalidArgumentException('Le mot de passe doit contenir au moins 6 caractères.');
+        }
+        if (self::loginExiste($login)) {
+            throw new InvalidArgumentException('Ce login existe déjà.');
+        }
+
         $sql = 'INSERT INTO utilisateur (nom, prenom, login, motDePasse, role, idPharmacie)
                 VALUES (:nom, :prenom, :login, :motDePasse, :role, :idPharmacie)';
         Database::getConnexion()->prepare($sql)->execute([
@@ -67,6 +80,15 @@ class Utilisateur
             'role'        => $role,
             'idPharmacie' => $idPharmacie,
         ]);
+    }
+
+    // loginExiste(login : string) : bool — sans tenir compte des majuscules
+    public static function loginExiste(string $login): bool
+    {
+        $requete = Database::getConnexion()->prepare(
+            'SELECT COUNT(*) FROM utilisateur WHERE LOWER(login) = LOWER(:login)');
+        $requete->execute(['login' => trim($login)]);
+        return (int) $requete->fetchColumn() > 0;
     }
 
     // listerParRole(role : string) : array — tous les utilisateurs d'un rôle

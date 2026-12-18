@@ -24,9 +24,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Cas 1 : le médicament existe déjà dans le catalogue
             $idMedicament = (int) $_POST['idMedicament'];
         } else {
-            // Cas 2 : nouveau médicament -> on le crée d'abord
-            $medicament = new Medicament(trim($_POST['libelle']), (float) $_POST['prix'], (int) $_POST['idCategorie']);
-            $idMedicament = $medicament->ajouterMedicament()->getIdMedicament();
+            // Cas 2 : nom tapé à la main.
+            // S'il existe déjà dans le catalogue (ex. créé par une autre pharmacie), on le réutilise ;
+            // sinon on le crée.
+            $idMedicament = Medicament::trouverParLibelle($_POST['libelle']);
+            if ($idMedicament === null) {
+                $medicament = new Medicament(trim($_POST['libelle']), (float) $_POST['prix'], (int) $_POST['idCategorie']);
+                $idMedicament = $medicament->ajouterMedicament()->getIdMedicament();
+            }
         }
 
         // Dans les 2 cas : on le met dans le stock de la pharmacie
@@ -35,11 +40,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->commit();
         header("Location: stock.php?idPharmacie=$idPharmacie&ok=1");
         exit;
+    } catch (InvalidArgumentException $e) {
+        $pdo->rollBack(); // on annule tout
+        $erreur = $e->getMessage();
     } catch (PDOException $e) {
         $pdo->rollBack(); // on annule tout
         $erreur = ($e->getCode() === '23505')
-            ? 'Ce médicament existe déjà : choisissez-le dans la liste du haut.'
-            : 'Erreur : ' . $e->getMessage();
+            ? 'Ce médicament est déjà dans votre stock : utilisez le bouton + dans la page Stock.'
+            : "Une erreur est survenue lors de l'enregistrement.";
     }
 }
 

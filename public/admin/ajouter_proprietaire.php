@@ -12,9 +12,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
         header('Location: index.php?ok=1'); // retour à la liste
         exit;
+    } catch (InvalidArgumentException $e) {
+        $erreur = $e->getMessage();   // erreur de saisie : message clair pour l'utilisateur
     } catch (PDOException $e) {
-        // 23505 = violation d'unicité dans PostgreSQL (login déjà pris)
-        $erreur = ($e->getCode() === '23505') ? 'Ce login existe déjà.' : 'Erreur : ' . $e->getMessage();
+        $erreur = "Une erreur est survenue lors de l'enregistrement.";   // erreur technique : on n'affiche pas le détail SQL
     }
 }
 

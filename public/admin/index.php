@@ -2,10 +2,12 @@
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../classes/Pharmacie.php';
 require_once __DIR__ . '/../../classes/Garde.php';
+require_once __DIR__ . '/../../classes/Categorie.php';
 verifierRole(Role::ADMINISTRATEUR);
 
 $pharmacies = Pharmacie::listerAvecProprietaire();
 $gardes     = Garde::listerAVenirToutes();
+$categories = Categorie::listerToutes();
 $titre = 'Espace Administrateur';
 require __DIR__ . '/../../includes/entete.php';
 ?>
@@ -18,6 +20,7 @@ require __DIR__ . '/../../includes/entete.php';
     <a href="ajouter_pharmacie.php" class="btn btn-outline-success">+ Pharmacie</a>
     <a href="ajouter_proprietaire.php" class="btn btn-outline-success">+ Propriétaire</a>
     <a href="ajouter_agent.php" class="btn btn-outline-success">+ Agent</a>
+    <a href="ajouter_categorie.php" class="btn btn-outline-success">+ Catégorie</a>
 </div>
 
 <h1 class="h4">Gardes publiées</h1>
@@ -50,4 +53,10 @@ require __DIR__ . '/../../includes/entete.php';
     <?php endforeach; ?>
     </tbody>
 </table>
+<h2 class="h4 mt-4">Catégories de médicaments</h2>
+<p>
+    <?php foreach ($categories as $c): ?>
+        <span class="badge bg-success fs-6 me-1 mb-1"><?= htmlspecialchars($c['libelle']) ?></span>
+    <?php endforeach; ?>
+</p>
 <?php require __DIR__ . '/../../includes/pied.php'; ?>

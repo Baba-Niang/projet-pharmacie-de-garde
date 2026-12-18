@@ -14,8 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pharmacie->ajouterPharmacie();
         header('Location: index.php?ok=1');
         exit;
+    } catch (InvalidArgumentException $e) {
+        $erreur = $e->getMessage();
     } catch (PDOException $e) {
-        $erreur = 'Erreur : ' . $e->getMessage();
+        $erreur = "Une erreur est survenue lors de l'enregistrement.";
     }
 }
 
@@ -31,7 +33,8 @@ require __DIR__ . '/../../includes/entete.php';
 <form method="post" class="card card-body" style="max-width: 500px">
     <input name="nom" class="form-control mb-2" placeholder="Nom de la pharmacie" required>
     <input name="adresse" class="form-control mb-2" placeholder="Adresse" required>
-    <input name="telephone" class="form-control mb-2" placeholder="Téléphone" required>
+    <input name="telephone" class="form-control mb-2" placeholder="Téléphone (ex. 33 800 10 10)"
+           pattern="[0-9 +]{7,20}" title="Chiffres, espaces et + seulement" required>
     <select name="idProprietaire" class="form-select mb-3" required>
         <option value="">-- Choisir le propriétaire --</option>
         <?php foreach ($proprietaires as $u): ?>

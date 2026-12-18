@@ -20,6 +20,12 @@ class Medicament
     // Échec : PDOException (code 23505 si le libellé existe déjà)
     public function ajouterMedicament(): Medicament
     {
+        if (trim($this->libelle) === '') {
+            throw new InvalidArgumentException('Le libellé est obligatoire.');
+        }
+        if ($this->prix < 0) {
+            throw new InvalidArgumentException('Le prix ne peut pas être négatif.');
+        }
         // RETURNING : PostgreSQL renvoie l'id créé par le SERIAL
         $requete = Database::getConnexion()->prepare(
             'INSERT INTO medicament (libelle, prix, idCategorie)
@@ -38,6 +44,17 @@ class Medicament
              ORDER BY libelle');
         $requete->execute(['id' => $idPharmacie]);
         return $requete->fetchAll();
+    }
+
+    // trouverParLibelle(libelle : string) : ?int
+    // id du médicament qui porte ce nom (sans tenir compte des majuscules), null s'il n'existe pas
+    public static function trouverParLibelle(string $libelle): ?int
+    {
+        $requete = Database::getConnexion()->prepare(
+            'SELECT idMedicament FROM medicament WHERE LOWER(libelle) = LOWER(:libelle)');
+        $requete->execute(['libelle' => trim($libelle)]);
+        $id = $requete->fetchColumn();
+        return $id === false ? null : (int) $id;
     }
 
     public function getIdMedicament(): ?int { return $this->idMedicament; }

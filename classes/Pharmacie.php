@@ -11,16 +11,31 @@ class Pharmacie
 
     public function __construct(string $nom, string $adresse, string $telephone, int $idProprietaire)
     {
-        $this->nom            = $nom;
-        $this->adresse        = $adresse;
-        $this->telephone      = $telephone;
+        $this->nom            = trim($nom);
+        $this->adresse        = trim($adresse);
+        $this->telephone      = trim($telephone);
         $this->idProprietaire = $idProprietaire;
     }
 
     // ajouterPharmacie() : void — enregistre la pharmacie en base
-    // Échec : PDOException (ex. propriétaire inexistant)
+    // Échec : InvalidArgumentException (champ vide, téléphone invalide, pharmacie déjà existante)
     public function ajouterPharmacie(): void
     {
+        if ($this->nom === '' || $this->adresse === '') {
+            throw new InvalidArgumentException('Le nom et l\'adresse sont obligatoires.');
+        }
+        // Téléphone : 7 à 20 caractères, chiffres, espaces ou +
+        if (!preg_match('/^[0-9 +]{7,20}$/', $this->telephone)) {
+            throw new InvalidArgumentException('Numéro de téléphone invalide (chiffres, espaces et + seulement).');
+        }
+        // Doublon : même nom ET même adresse (sans tenir compte des majuscules)
+        $requete = Database::getConnexion()->prepare(
+            'SELECT COUNT(*) FROM pharmacie WHERE LOWER(nom) = LOWER(:nom) AND LOWER(adresse) = LOWER(:adresse)');
+        $requete->execute(['nom' => $this->nom, 'adresse' => $this->adresse]);
+        if ((int) $requete->fetchColumn() > 0) {
+            throw new InvalidArgumentException('Cette pharmacie existe déjà à cette adresse.');
+        }
+
         $sql = 'INSERT INTO pharmacie (nom, adresse, telephone, idUtilisateur)
                 VALUES (:nom, :adresse, :telephone, :idUtilisateur)';
         Database::getConnexion()->prepare($sql)->execute([

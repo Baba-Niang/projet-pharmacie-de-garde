@@ -14,12 +14,21 @@ if (!Pharmacie::appartientA($idPharmacie, (int) $_SESSION['idUtilisateur'])) {
 
 $erreur = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $stock = new Stock($idPharmacie, (int) $_POST['idMedicament']);
-    if ($stock->ajouterQuantite((int) $_POST['quantite'])) {
+    $stock    = new Stock($idPharmacie, (int) $_POST['idMedicament']);
+    $quantite = (int) $_POST['quantite'];
+
+    // Le bouton cliqué (+ ou −) envoie action = ajouter ou retirer
+    if (($_POST['action'] ?? '') === 'retirer') {
+        $reussi = $stock->retirerQuantite($quantite);
+        $erreur = 'Impossible : la quantité doit être supérieure à 0 et ne pas dépasser le stock disponible.';
+    } else {
+        $reussi = $stock->ajouterQuantite($quantite);
+        $erreur = 'La quantité doit être supérieure à 0.';
+    }
+    if ($reussi) {
         header("Location: stock.php?idPharmacie=$idPharmacie&ok=1");
         exit;
     }
-    $erreur = 'La quantité doit être supérieure à 0.';
 }
 
 $idCategorie = ($_GET['categorie'] ?? '') !== '' ? (int) $_GET['categorie'] : null;
@@ -52,7 +61,7 @@ require __DIR__ . '/../../includes/entete.php';
 
 <table class="table table-bordered bg-white align-middle">
     <thead class="table-success">
-        <tr><th>Médicament</th><th>Catégorie</th><th>Prix (FCFA)</th><th>Quantité</th><th>Ajouter</th></tr>
+        <tr><th>Médicament</th><th>Catégorie</th><th>Prix (FCFA)</th><th>Quantité</th><th>Ajouter / Retirer</th></tr>
     </thead>
     <tbody>
     <?php foreach ($stockPharmacie as $m): ?>
@@ -65,7 +74,8 @@ require __DIR__ . '/../../includes/entete.php';
                 <form method="post" class="d-flex gap-1">
                     <input type="hidden" name="idMedicament" value="<?= $m['idmedicament'] ?>">
                     <input type="number" name="quantite" min="1" class="form-control form-control-sm" style="width: 90px" required>
-                    <button class="btn btn-sm btn-success">+</button>
+                    <button name="action" value="ajouter" class="btn btn-sm btn-success" title="Ajouter">+</button>
+                    <button name="action" value="retirer" class="btn btn-sm btn-outline-danger" title="Retirer">&minus;</button>
                 </form>
             </td>
         </tr>

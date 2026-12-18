@@ -13,8 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
         header('Location: index.php?ok=1');
         exit;
+    } catch (InvalidArgumentException $e) {
+        $erreur = $e->getMessage();   // erreur de saisie : message clair pour l'utilisateur
     } catch (PDOException $e) {
-        $erreur = ($e->getCode() === '23505') ? 'Ce login existe déjà.' : 'Erreur : ' . $e->getMessage();
+        $erreur = "Une erreur est survenue lors de l'enregistrement.";   // erreur technique : on n'affiche pas le détail SQL
     }
 }
 

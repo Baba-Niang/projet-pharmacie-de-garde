@@ -25,15 +25,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion - Pharmacies de garde</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/style.css?v=5" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body class="d-flex align-items-center">
 <div class="container">
-    <div class="row justify-content-center mt-5">
-        <div class="col-md-5">
-            <div class="card shadow-sm">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <a href="index.php" class="btn btn-outline-light btn-sm mb-3">&larr; Retour à l'accueil</a>
+            <div class="card carte-connexion">
                 <div class="card-body p-4">
-                    <a href="index.php" class="btn btn-outline-secondary btn-sm mb-3">&larr; Retour à l'accueil</a>
-                    <h1 class="h4 text-center text-success mb-4">Connexion</h1>
+                    <div class="logo-croix">✚</div>
+                    <h1 class="h4 text-center mb-1">Espace professionnel</h1>
+                    <p class="text-center text-muted mb-4">Connectez-vous pour continuer</p>
 
                     <?php if ($erreur): ?>
                         <div class="alert alert-danger"><?= htmlspecialchars($erreur) ?></div>
@@ -45,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <input type="text" id="login" name="login" class="form-control" required
                                    value="<?= htmlspecialchars($_POST['login'] ?? '') ?>">
                         </div>
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label for="motDePasse" class="form-label">Mot de passe</label>
                             <input type="password" id="motDePasse" name="motDePasse" class="form-control" required>
                         </div>

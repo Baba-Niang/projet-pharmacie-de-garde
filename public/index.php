@@ -13,47 +13,74 @@ $pharmacies = Pharmacie::rechercherPharmacie($motCle);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pharmacies de garde - Diamniadio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/style.css?v=5" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
 
-<nav class="navbar navbar-dark bg-success px-3">
-    <span class="navbar-brand">Pharmacies de garde - Diamniadio</span>
-    <a href="connexion.php" class="btn btn-outline-light btn-sm">Espace professionnel</a>
+<nav class="navbar navbar-dark px-3">
+    <!-- À gauche : logo + nom du site -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
+        <img src="assets/img/logo.svg" alt="Logo pharmacie" class="logo">
+        Pharmacies de garde
+    </a>
+    <!-- À droite : drapeau + accès professionnel -->
+    <div class="d-flex align-items-center gap-3">
+        <img src="assets/img/drapeau-senegal.svg" alt="Drapeau du Sénégal" title="Sénégal" class="drapeau">
+        <a href="connexion.php" class="btn btn-outline-light btn-sm">Espace professionnel</a>
+    </div>
 </nav>
 
-<div class="container my-4">
-    <h1 class="h4 mb-3">Trouver une pharmacie</h1>
+<!-- Bandeau d'accueil posé sur l'image de fond -->
+<header class="hero container">
+    <h1>Trouvez la pharmacie de garde<br>à Diamniadio</h1>
+    <p>Les pharmacies ouvertes aujourd'hui, en un coup d'œil.</p>
 
-    <!-- Formulaire de recherche (GET : le mot clé apparaît dans l'adresse) -->
-    <form method="get" class="d-flex gap-2 mb-4">
-        <input type="text" name="motCle" class="form-control" placeholder="Nom ou adresse"
+    <!-- Recherche (GET : le mot clé apparaît dans l'adresse) -->
+    <form method="get" class="recherche d-flex">
+        <input type="text" name="motCle" class="form-control" placeholder="Nom ou adresse de la pharmacie"
                value="<?= htmlspecialchars($motCle) ?>">
         <button class="btn btn-success">Rechercher</button>
     </form>
+</header>
 
-    <?php if (count($pharmacies) === 0): ?>
-        <div class="alert alert-warning">Aucune pharmacie trouvée.</div>
-    <?php endif; ?>
+<main class="container pb-2">
+    <div class="panneau panneau-photo">
+        <h2 class="h5 mb-4">
+            <?= count($pharmacies) ?> pharmacie(s)
+            <?= $motCle !== '' ? 'pour « ' . htmlspecialchars($motCle) . ' »' : '' ?>
+        </h2>
 
-    <div class="row g-3">
-        <?php foreach ($pharmacies as $p): ?>
-            <?php $deGarde = $p['datefin'] !== null; ?>
-            <div class="col-md-4">
-                <div class="card h-100 <?= $deGarde ? 'border-success border-2' : '' ?>">
-                    <div class="card-body">
-                        <?php if ($deGarde): ?>
-                            <span class="badge bg-success mb-2">
-                                De garde jusqu'au <?= date('d/m/Y', strtotime($p['datefin'])) ?>
-                            </span>
-                        <?php endif; ?>
-                        <h2 class="h5"><?= htmlspecialchars($p['nom']) ?></h2>
-                        <p class="mb-1"><?= htmlspecialchars($p['adresse']) ?></p>
-                        <p class="mb-0">Tél : <?= htmlspecialchars($p['telephone']) ?></p>
+        <?php if ($motCle !== ''): ?>
+            <!-- Lien vers l'accueil sans mot-clé = toutes les pharmacies -->
+            <a href="index.php" class="btn btn-outline-secondary btn-sm mb-4">&times; Effacer la recherche (voir toutes les pharmacies)</a>
+        <?php endif; ?>
+
+        <?php if (count($pharmacies) === 0): ?>
+            <div class="alert alert-warning">Aucune pharmacie trouvée.</div>
+        <?php endif; ?>
+
+        <div class="row g-4">
+            <?php foreach ($pharmacies as $p): ?>
+                <?php $deGarde = $p['datefin'] !== null; ?>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 carte-pharmacie <?= $deGarde ? 'de-garde' : '' ?>">
+                        <div class="card-body">
+                            <?php if ($deGarde): ?>
+                                <span class="badge bg-success badge-garde mb-3">
+                                    De garde jusqu'au <?= date('d/m/Y', strtotime($p['datefin'])) ?>
+                                </span>
+                            <?php endif; ?>
+                            <h3 class="h5"><?= htmlspecialchars($p['nom']) ?></h3>
+                            <p class="mb-1">📍 <?= htmlspecialchars($p['adresse']) ?></p>
+                            <p class="mb-0">📞 <?= htmlspecialchars($p['telephone']) ?></p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        <?php endforeach; ?>
+            <?php endforeach; ?>
+        </div>
     </div>
-</div>
+</main>
+
+<footer class="pied">© 2026 — Pharmacies de garde de Diamniadio</footer>
 </body>
 </html>

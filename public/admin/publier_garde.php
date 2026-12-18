@@ -14,11 +14,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $dimanche = (clone $lundi)->modify('+6 days');
         $garde = new Garde((int) $_POST['idPharmacie'], $lundi->format('Y-m-d'), $dimanche->format('Y-m-d'));
-        if ($garde->publierGarde()) {
-            header('Location: index.php?ok=1'); // garde visible depuis l'accueil
-            exit;
+        try {
+            if ($garde->publierGarde()) {
+                header('Location: index.php?ok=1'); // garde visible depuis l'accueil
+                exit;
+            }
+            $erreur = 'Il y a déjà une garde pour cette semaine.';
+        } catch (PDOException $e) {
+            $erreur = 'Pharmacie introuvable.';   // ex. identifiant modifié à la main
         }
-        $erreur = 'Il y a déjà une garde pour cette semaine.';
     }
 }
 

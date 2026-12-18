@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{2087E17F-7C69-496B-8D5D-ADF040D6D373}" Label="" LastModificationDate="1797168805" Name="directeur_administrateur" Objects="111" Symbols="19" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.6.10.6261"?>
+<?PowerDesigner AppLocale="UTF16" ID="{2087E17F-7C69-496B-8D5D-ADF040D6D373}" Label="" LastModificationDate="1797168805" Name="directeur_administrateur" Objects="109" Symbols="18" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.6.10.6261"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -1501,8 +1501,8 @@ Shadow=0</a:DisplayPreferences>
 <o:UseCaseAssociationSymbol Id="o20">
 <a:CreationDate>1797168322</a:CreationDate>
 <a:ModificationDate>1797168356</a:ModificationDate>
-<a:Rect>((-1201,574), (29175,16825))</a:Rect>
-<a:ListOfPoints>((-801,6675),(-801,16425),(28775,16425),(28775,974))</a:ListOfPoints>
+<a:Rect>((-1201,1274), (31649,16825))</a:Rect>
+<a:ListOfPoints>((-801,6675),(-801,16425),(31249,16425),(31249,1674))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>0</a:ArrowStyle>
 <a:LineColor>16744448</a:LineColor>
@@ -1749,6 +1749,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:BrushStyle>6</a:BrushStyle>
 <a:GradientFillMode>65</a:GradientFillMode>
 <a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
 <a:KeepCenter>1</a:KeepCenter>
 <c:Object>
 <o:Actor Ref="o40"/>
@@ -1768,6 +1769,7 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:BrushStyle>6</a:BrushStyle>
 <a:GradientFillMode>65</a:GradientFillMode>
 <a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
 <a:KeepCenter>1</a:KeepCenter>
 <c:Object>
 <o:Actor Ref="o41"/>
