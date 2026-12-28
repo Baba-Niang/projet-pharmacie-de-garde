@@ -53,10 +53,11 @@ class Utilisateur
         session_destroy();
     }
 
-    // ajouterUtilisateur(nom, prenom, login, motDePasse : string, role : string, idPharmacie : ?int) : void
+    // ajouterUtilisateur(nom, prenom, login, motDePasse : string, role : string, idPharmacie : ?int) : int
+    // Retourne l'idUtilisateur du compte créé (utile pour relier la pharmacie à son propriétaire)
     // Échec : InvalidArgumentException (champ vide, mot de passe trop court, login déjà pris)
     public static function ajouterUtilisateur(string $nom, string $prenom, string $login,
-                                              string $motDePasse, string $role, ?int $idPharmacie = null): void
+                                              string $motDePasse, string $role, ?int $idPharmacie = null): int
     {
         // Vérifications côté serveur (le HTML « required » peut être contourné)
         $nom = trim($nom); $prenom = trim($prenom); $login = trim($login);
@@ -71,8 +72,10 @@ class Utilisateur
         }
 
         $sql = 'INSERT INTO utilisateur (nom, prenom, login, motDePasse, role, idPharmacie)
-                VALUES (:nom, :prenom, :login, :motDePasse, :role, :idPharmacie)';
-        Database::getConnexion()->prepare($sql)->execute([
+                VALUES (:nom, :prenom, :login, :motDePasse, :role, :idPharmacie)
+                RETURNING idUtilisateur'; // PostgreSQL renvoie l'id qu'il vient de créer
+        $requete = Database::getConnexion()->prepare($sql);
+        $requete->execute([
             'nom'         => $nom,
             'prenom'      => $prenom,
             'login'       => $login,
@@ -80,6 +83,16 @@ class Utilisateur
             'role'        => $role,
             'idPharmacie' => $idPharmacie,
         ]);
+        return (int) $requete->fetchColumn();
+    }
+
+    // aLeRole(idUtilisateur : int, role : string) : bool — vrai si ce compte existe avec ce rôle
+    public static function aLeRole(int $idUtilisateur, string $role): bool
+    {
+        $requete = Database::getConnexion()->prepare(
+            'SELECT COUNT(*) FROM utilisateur WHERE idUtilisateur = :id AND role = :role');
+        $requete->execute(['id' => $idUtilisateur, 'role' => $role]);
+        return (int) $requete->fetchColumn() === 1;
     }
 
     // loginExiste(login : string) : bool — sans tenir compte des majuscules

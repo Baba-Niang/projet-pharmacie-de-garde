@@ -17,8 +17,7 @@ require __DIR__ . '/../../includes/entete.php';
 
 <div class="d-flex flex-wrap gap-2 mb-4">
     <a href="publier_garde.php" class="btn btn-success">Publier une garde</a>
-    <a href="ajouter_pharmacie.php" class="btn btn-outline-success">+ Pharmacie</a>
-    <a href="ajouter_proprietaire.php" class="btn btn-outline-success">+ Propriétaire</a>
+    <a href="ajouter_pharmacie.php" class="btn btn-outline-success">+ Pharmacie et propriétaire</a>
     <a href="ajouter_agent.php" class="btn btn-outline-success">+ Agent</a>
     <a href="ajouter_categorie.php" class="btn btn-outline-success">+ Catégorie</a>
 </div>

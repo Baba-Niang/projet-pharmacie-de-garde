@@ -24,7 +24,7 @@ Un site où :
 | Acteur | Connexion | Ce qu'il peut faire |
 |---|---|---|
 | Visiteur | Non | Voir la pharmacie de garde, chercher une pharmacie |
-| Administrateur | Oui | Ajouter les pharmacies, publier la garde de la semaine |
+| Administrateur | Oui | Ajouter une pharmacie et son propriétaire (un seul formulaire), publier la garde de la semaine |
 | Propriétaire | Oui | Ajouter des médicaments, voir son stock par catégorie |
 | Agent | Oui | Voir le stock de sa pharmacie |
 
